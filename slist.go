@@ -85,6 +85,46 @@ func (l *SList) RemoveValue(val string) { // удаление первого в�
 	}
 }
 
+func (l *SList) RemoveBeforeValue(val string) { // удаление перед значением
+	if l.Head == nil {
+		return
+	}
+	var prevPrev, prev *SNode // узел перед удаляемым и сам удаляемый
+	cur := l.Head             // узел с искомым значением
+
+	for cur != nil && cur.Data != val {
+		prevPrev = prev
+		prev = cur
+		cur = cur.Next
+	}
+	if cur == nil || prev == nil {
+		return // значение не найдено или стоит в голове — перед ним никого нет
+	}
+
+	if prevPrev != nil {
+		prevPrev.Next = cur // перекидываем ссылку через удаляемый
+	} else {
+		l.Head = cur // удаляли голову — обновляем голову
+	}
+	l.Size--
+}
+
+func (l *SList) RemoveAfterValue(val string) { // удаление после значения
+	cur := l.Head
+	for cur != nil && cur.Data != val { // ищем узел с искомым значением
+		cur = cur.Next
+	}
+	if cur == nil || cur.Next == nil {
+		return // не найдено или после него никого нет
+	}
+
+	if cur.Next == l.Tail { // удаляли хвост — обновляем хвост
+		l.Tail = cur
+	}
+	cur.Next = cur.Next.Next
+	l.Size--
+}
+
 func (l *SList) Search(val string) int { // поиск по значению
 	cur := l.Head
 	idx := 0

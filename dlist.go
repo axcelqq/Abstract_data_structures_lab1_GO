@@ -84,6 +84,46 @@ func (l *DList) RemoveValue(val string) { // удаление первого в�
 	l.Size--
 }
 
+func (l *DList) RemoveBeforeValue(val string) { // удаление перед значением
+	cur := l.Head
+	for cur != nil && cur.Data != val { // ищем узел с искомым значением
+		cur = cur.Next
+	}
+	if cur == nil || cur.Prev == nil {
+		return // не найдено или значение в голове — перед ним никого нет
+	}
+
+	tmp := cur.Prev // узел, который удаляем
+	if tmp.Prev != nil {
+		tmp.Prev.Next = cur // перекидываем ссылки соседей
+		cur.Prev = tmp.Prev
+	} else {
+		l.Head = cur // удаляли голову — обновляем голову
+		cur.Prev = nil
+	}
+	l.Size--
+}
+
+func (l *DList) RemoveAfterValue(val string) { // удаление после значения
+	cur := l.Head
+	for cur != nil && cur.Data != val { // ищем узел с искомым значением
+		cur = cur.Next
+	}
+	if cur == nil || cur.Next == nil {
+		return // не найдено или после него никого нет
+	}
+
+	tmp := cur.Next // узел, который удаляем
+	if tmp.Next != nil {
+		tmp.Next.Prev = cur // перекидываем ссылки соседей
+		cur.Next = tmp.Next
+	} else {
+		l.Tail = cur // удаляли хвост — обновляем хвост
+		cur.Next = nil
+	}
+	l.Size--
+}
+
 func (l *DList) Search(val string) int { // поиск по значению
 	cur := l.Head
 	idx := 0
