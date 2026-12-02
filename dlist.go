@@ -36,6 +36,44 @@ func (l *DList) AddHead(val string) { // добавление в начало
 	l.Size++
 }
 
+func (l *DList) InsertAfterValue(val, newVal string) { // добавление после значения
+	cur := l.Head
+	for cur != nil && cur.Data != val {
+		cur = cur.Next
+	}
+	if cur == nil {
+		return // не найдено
+	}
+
+	n := &DNode{Data: newVal, Prev: cur, Next: cur.Next}
+	if cur.Next != nil {
+		cur.Next.Prev = n
+	} else {
+		l.Tail = n // вставили после хвоста
+	}
+	cur.Next = n
+	l.Size++
+}
+
+func (l *DList) InsertBeforeValue(val, newVal string) { // добавление перед значением
+	cur := l.Head
+	for cur != nil && cur.Data != val {
+		cur = cur.Next
+	}
+	if cur == nil {
+		return // не найдено
+	}
+
+	n := &DNode{Data: newVal, Prev: cur.Prev, Next: cur}
+	if cur.Prev != nil {
+		cur.Prev.Next = n
+	} else {
+		l.Head = n // вставили перед головой
+	}
+	cur.Prev = n
+	l.Size++
+}
+
 func (l *DList) RemoveHead() { // удаление из начала
 	if l.Head == nil {
 		return

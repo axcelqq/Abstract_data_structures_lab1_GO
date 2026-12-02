@@ -34,6 +34,43 @@ func (l *SList) AddHead(val string) { // добавление в начало
 	l.Size++
 }
 
+func (l *SList) InsertAfterValue(val, newVal string) { // добавление после значения
+	cur := l.Head
+	for cur != nil && cur.Data != val {
+		cur = cur.Next
+	}
+	if cur == nil {
+		return
+	}
+
+	n := &SNode{Data: newVal, Next: cur.Next}
+	cur.Next = n
+	if cur == l.Tail { // если вставляли после хвоста, обновляем хвост
+		l.Tail = n
+	}
+	l.Size++
+}
+
+func (l *SList) InsertBeforeValue(val, newVal string) { // добавление перед значением
+	if l.Head == nil {
+		return
+	}
+	if l.Head.Data == val { // если значение в голове, вставляем в начало
+		l.AddHead(newVal)
+		return
+	}
+
+	cur := l.Head
+	for cur.Next != nil && cur.Next.Data != val {
+		cur = cur.Next
+	}
+	if cur.Next != nil {
+		n := &SNode{Data: newVal, Next: cur.Next}
+		cur.Next = n
+		l.Size++
+	}
+}
+
 func (l *SList) RemoveHead() { // удаление из начала
 	if l.Head == nil {
 		return

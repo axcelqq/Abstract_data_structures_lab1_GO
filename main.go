@@ -137,6 +137,22 @@ func processCommand(w []string, reg *Registry) bool {
 			e.Fwd.AddHead(w[2])
 			changed = true
 		}
+	} else if cmd == "FADDH" && len(w) >= 3 {
+		e := reg.GetOrCreate(w[1], 'F')
+		if e != nil {
+			e.Fwd.AddHead(w[2])
+			changed = true
+		}
+	} else if cmd == "FINSB" && len(w) >= 4 { // Вставка перед значением
+		if e := reg.Find(w[1]); e != nil && e.Type == 'F' {
+			e.Fwd.InsertBeforeValue(w[2], w[3])
+			changed = true
+		}
+	} else if cmd == "FINSA" && len(w) >= 4 { // Вставка после значения
+		if e := reg.Find(w[1]); e != nil && e.Type == 'F' {
+			e.Fwd.InsertAfterValue(w[2], w[3])
+			changed = true
+		}
 	} else if cmd == "FDEL" && len(w) >= 3 {
 		if e := reg.Find(w[1]); e != nil && e.Type == 'F' {
 			e.Fwd.RemoveValue(w[2])
@@ -176,6 +192,22 @@ func processCommand(w []string, reg *Registry) bool {
 		e := reg.GetOrCreate(w[1], 'L')
 		if e != nil {
 			e.Dbl.AddHead(w[2])
+			changed = true
+		}
+	} else if cmd == "LADDH" && len(w) >= 3 {
+		e := reg.GetOrCreate(w[1], 'L')
+		if e != nil {
+			e.Dbl.AddHead(w[2])
+			changed = true
+		}
+	} else if cmd == "LINSB" && len(w) >= 4 { // Вставка перед значением
+		if e := reg.Find(w[1]); e != nil && e.Type == 'L' {
+			e.Dbl.InsertBeforeValue(w[2], w[3])
+			changed = true
+		}
+	} else if cmd == "LINSA" && len(w) >= 4 { // Вставка после значения
+		if e := reg.Find(w[1]); e != nil && e.Type == 'L' {
+			e.Dbl.InsertAfterValue(w[2], w[3])
 			changed = true
 		}
 	} else if cmd == "LDEL" && len(w) >= 3 {
